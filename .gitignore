@@ -1,0 +1,16 @@
+# Seminarbegleitmaterial — bleibt bewusst ausserhalb des oeffentlichen Repos
+ChatGPT-Kurs-Wiki.html
+
+# Arbeitsanweisungen fuer Claude Code, beschreiben auch das nicht veroeffentlichte Wiki
+CLAUDE.md
+
+# Betriebssystem und Editoren
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]

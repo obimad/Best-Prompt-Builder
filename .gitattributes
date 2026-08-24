@@ -1,0 +1,3 @@
+# Alles mit LF, damit die ausgelieferte HTML und die eingebetteten Textbausteine
+# auf jeder Plattform byteweise gleich sind.
+* text=auto eol=lf
