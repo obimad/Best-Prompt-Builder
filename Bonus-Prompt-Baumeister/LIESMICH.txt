@@ -1,8 +1,15 @@
-﻿BONUS — DER PROMPT-BAUMEISTER
+BONUS — DER PROMPT-BAUMEISTER
 =============================
 
 Vier Dateien, aus denen Sie sich einen Assistenten bauen, dessen einzige
-Aufgabe es ist, Ihre Prompts zu bauen und zu verbessern.
+Aufgabe es ist, Ihre Prompts zu bauen und zu verbessern — für GPT-5.6
+(Sol, Terra, Luna) und GPT-6 Astra.
+
+Zu Beginn fragt der Assistent: GPT-5.6 oder GPT-6 Astra? Eine bereits
+angegebene Version übernimmt er. Die Auswahl gilt im Gespräch bis zu einem
+Wechsel und bestimmt Modellberatung und Prompt-Regeln. Das tatsächliche
+Modell wählen Sie selbst in ChatGPT. Die Dateinamen mit „5.6“ bleiben für
+bestehende Einrichtungen erhalten; die Wissensbasis deckt beide Versionen ab.
 
 Die Schritt-für-Schritt-Anleitung steht im Wiki:
    Band CHAT  →  "Bonus: Prompt-Baumeister"

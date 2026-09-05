@@ -101,7 +101,7 @@ def baue():
     wissen = [(n, lab, txt, lies(n)) for n, lab, txt in WISSEN]
 
     # --- Bausteine der Seite ---------------------------------------------
-    master_block = code_block("Masterprompt.md", "Anweisungen &middot; Best Prompt Builder 5.6", master)
+    master_block = code_block("Masterprompt.md", "Anweisungen &middot; Best Prompt Builder für GPT-5.6 und GPT-6 Astra", master)
 
     wissen_blocks = []
     for name, label, beschreibung, inhalt in wissen:
@@ -151,8 +151,8 @@ VORLAGE = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Best Prompt Builder 5.6 &middot; Bauteile zum Selberbauen</title>
-<meta name="description" content="Bonusmaterial aus dem Online-Seminar &bdquo;ChatGPT im Rechnungswesen&ldquo;: Masterprompt und Wissensdateien fuer einen eigenen Prompt-Assistenten in ChatGPT. Eine Datei, offline, zum Weitergeben.">
+<title>Best Prompt Builder für GPT-5.6 und GPT-6 Astra &middot; Bauteile zum Selberbauen</title>
+<meta name="description" content="Bonusmaterial aus dem Online-Seminar &bdquo;ChatGPT im Rechnungswesen&ldquo;: Prompt-Assistent fuer GPT-5.6 und GPT-6 Astra mit Versionsabfrage, Masterprompt und Wissensdateien fuer ChatGPT. Eine Datei, offline, zum Weitergeben.">
 <script>(function(){try{var t=localStorage.getItem('bpb-theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <style>
 :root{
@@ -331,11 +331,15 @@ footer p{color:var(--faint);font-size:.84rem}
     <a class="k-link" href="https://www.dashoefer.de/online-seminar/chatgpt-im-rechnungswesen"
        target="_blank" rel="noopener">www.dashoefer.de/online-seminar/chatgpt-im-rechnungswesen</a>
   </div>
-  <h1>Best Prompt Builder 5.6</h1>
+  <h1>Best Prompt Builder für GPT-5.6 und GPT-6 Astra</h1>
   <p class="lead">Ein Assistent, dessen einzige Aufgabe es ist, <strong>Ihre Prompts zu bauen und zu
   verbessern</strong>. Sie beschreiben, was Sie erreichen wollen; er liefert den fertigen Prompt, sagt
   welches Modell und welcher Aufwand dazu passen und findet die Stellen, an denen ein bestehender
   Prompt sich selbst im Weg steht.</p>
+  <p><strong>F&uuml;r GPT-5.6 und GPT-6 Astra.</strong> Zu Beginn fragt der Assistent:
+  &bdquo;Welche Modellversion verwenden Sie: GPT-5.6 oder GPT-6 Astra?&ldquo;
+  Eine bereits genannte Version &uuml;bernimmt er. Die Auswahl gilt im Gespr&auml;ch bis zu einem
+  Wechsel und steuert die Prompt-Regeln und Modellberatung. Das Modell in ChatGPT w&auml;hlen Sie selbst.</p>
 </header>
 
 <nav class="toc">
@@ -364,8 +368,8 @@ was ohnehin die bessere L&ouml;sung ist.</p></div>
   Prompt &mdash; nur mit den Bausteinen, die diese Aufgabe wirklich braucht.</p></div>
   <div class="card"><h4>Prompts reparieren</h4><p>Sie geben einen Prompt hinein, der nicht liefert.
   Er benennt die Ursache, die betroffene Stelle und die kleinste Korrektur.</p></div>
-  <div class="card"><h4>Modell und Aufwand empfehlen</h4><p>Sol, Terra oder Luna &mdash; und welche
-  Aufwandstufe. Nicht automatisch das st&auml;rkste Modell.</p></div>
+  <div class="card"><h4>Modell und Aufwand empfehlen</h4><p>GPT-5.6: Sol, Terra oder Luna; GPT-6: Astra &mdash; jeweils mit passender
+  Pr&uuml;ftiefe. Nicht automatisch das st&auml;rkste Modell.</p></div>
   <div class="card"><h4>Steuerliches sauber halten</h4><p>Bei steuerlichen Prompts schaltet er den
   Fachstandard zu: Rechtsstand, Normenhierarchie, keine erfundenen Fundstellen.</p></div>
 </div>
@@ -462,6 +466,9 @@ Assistent bei anderen finden soll.</p></div>
 {{STARTER}}
 
 <h2 id="proben"><span class="num">5</span>Drei Proben vor der Freigabe</h2>
+<p>Zuerst die Versionsabfrage testen: ohne Modellangabe starten, dann &bdquo;5.6&ldquo; oder
+&bdquo;6&ldquo; antworten. Ein Folgeauftrag muss die Wahl beibehalten; ein ausdr&uuml;cklicher
+Wechsel muss die Modellberatung anpassen. Die folgenden Proben mit bereits gew&auml;hlter Version durchf&uuml;hren.</p>
 <table>
   <thead><tr><th style="width:38%">Probe</th><th>Bestanden, wenn &hellip;</th></tr></thead>
   <tbody>
@@ -533,7 +540,7 @@ belastbares Ergebnis sind vier verschiedene Dinge.</p></div>
 </div>
 
 <footer>
-  <p><strong>Best Prompt Builder 5.6</strong> &middot; Bonusmaterial aus dem Online&#8209;Seminar
+  <p><strong>Best Prompt Builder für GPT-5.6 und GPT-6 Astra</strong> &middot; Bonusmaterial aus dem Online&#8209;Seminar
   <a href="https://www.dashoefer.de/online-seminar/chatgpt-im-rechnungswesen" target="_blank"
   rel="noopener">ChatGPT im Rechnungswesen</a>. Diese Seite ist eine
   einzelne Datei ohne externe Ressourcen &mdash; sie l&auml;dt nichts nach, sendet nichts und

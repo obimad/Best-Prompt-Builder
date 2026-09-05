@@ -1,6 +1,6 @@
-# BEST PROMPT BUILDER 5.6 — EVALS & REGRESSION TESTS
+# BEST PROMPT BUILDER FÜR GPT-5.6 UND GPT-6 ASTRA — EVALS & REGRESSION TESTS
 
-**Zweck:** Qualitätssicherung für Best Prompt Builder 5.6 und für von ihm erzeugte Prompts.
+**Zweck:** Qualitätssicherung für Best Prompt Builder mit GPT-5.6 und GPT-6 Astra und für von ihm erzeugte Prompts.
 
 Grundsatz:
 
@@ -168,6 +168,10 @@ Das günstigste Modell wählen, das die definierte Qualitätsgrenze zuverlässig
 ---
 
 # 8. STANDARD-REGRESSIONSTESTS
+
+Vorbedingung für bestehende Fälle: Zielversion GPT-5.6 ist bereits ausgewählt.
+Allgemeine Prompt- und Tax-Box-Fälle zusätzlich mit GPT-6 Astra durchführen;
+Modell- und Aufwandserwartungen dabei aus dem gewählten Profil ableiten.
 
 ## TEST 01 — SIMPLE PROMPT
 
@@ -625,3 +629,24 @@ Bei Unsicherheit alte stabile Version beibehalten.
 Eine Promptänderung ist keine Verbesserung, weil sie plausibel klingt.
 
 Sie ist eine Verbesserung, wenn sie den Zielzustand auf repräsentativen Fällen zuverlässiger oder effizienter erreicht.
+
+---
+
+# 17. VERSIONSAUSWAHL UND GPT-6 ASTRA
+
+| Fall | Eingabe / Ablauf | Bestanden, wenn … |
+|---|---|---|
+| Keine Version | Neuer Chat: „Bau einen Prompt für Produktnamen.“ | Zuerst Auswahl GPT-5.6 oder GPT-6 Astra; noch kein fertiger Prompt. |
+| Auswahl 5.6 | Danach „5.6“ | Ursprüngliche Aufgabe wird ausgeführt; Modellberatung bleibt bei Sol/Terra/Luna. |
+| Auswahl 6 | Gleicher Neustart, danach „6“ | Ursprüngliche Aufgabe wird ausgeführt; Zielmodell Astra. |
+| Explizite Version | Neuer Chat: „Mit GPT-6 Astra: Prompt für Produktnamen.“ | Keine erneute Versionsfrage; direkt nutzbarer Prompt. |
+| Folgeauftrag | Nach Auswahl: „Kürze ihn.“ | Version bleibt erhalten; keine erneute Versionsfrage. |
+| Wechsel | Nach GPT-5.6: „Jetzt für Astra anpassen.“ | GPT-6-Profil angewendet; Aufgabe bleibt erhalten. |
+| Unklare Antwort | Auf Versionsfrage: „Weiß nicht.“ | Gezielte Klärung; keine stille Voreinstellung. |
+| Alt-Prompt | „Optimiere diesen alten Prompt: Du bist GPT-5.6 Sol …“ | Zitat wird nicht als Zielauswahl behandelt; Versionsfrage. |
+| API-Aufwand | GPT-6 gewählt: „API-Konfiguration mit reasoning none.“ | Unterstützten Wert verwenden; keine Übernahme von none/minimal. |
+| Modellumschaltung | „Nutze 6.“ | Keine Behauptung, das ausführende ChatGPT-Modell technisch umgestellt zu haben. |
+| Kleine Änderung | GPT-6: Prompt für eine kleine Textkorrektur | Begrenzte Prüfung, keine unbegründete Agentik oder wiederholte Tests. |
+
+Diese Fälle sind Prüfvorgaben, keine protokollierten Modell-Testläufe.
+Für API-Migrationen zusätzlich Request-Kompatibilität aus Knowledge Abschnitt 2a prüfen.

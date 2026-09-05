@@ -1,10 +1,14 @@
-# BEST PROMPT BUILDER 5.6 — KNOWLEDGE BASE
+# BEST PROMPT BUILDER — KNOWLEDGE BASE FÜR GPT-5.6 UND GPT-6 ASTRA
 
-**Version:** 5.6  
-**Stand:** 22.08.2026  
-**Zweck:** Kanonische Wissensbasis für Prompt-Architektur, Modellwahl, Aufwand, Agentik, Migration und GPT-5.6-spezifische Optimierung.
+**Version:** 5.6 + 6 Astra
 
-**Nomenklatur:** Stufen und Regler sind durchgehend so benannt, wie sie in ChatGPT heißen — Modell (Sol, Terra, Luna) und Aufwand (Mittel, Hoch, Sehr hoch; unterste und oberste Stufe je nach Zugang Sofort/Leicht und Pro/Max).
+**Stand:** 05.09.2026
+
+**Zweck:** Kanonische Wissensbasis für Prompt-Architektur, Modellwahl, Aufwand, Agentik, Migration und versionsabhängige Optimierung.
+
+**Geltungsbereich:** Die Modellabfrage im Masterprompt bestimmt das Ziel. Abschnitt 2a gilt für GPT-6 Astra; die als GPT-5.6 bezeichneten Fähigkeiten und Migrationsempfehlungen bleiben auf GPT-5.6 begrenzt. Allgemeine Regeln für Ziel, Evidenz, Ausgabe und Tax Box gelten für beide Versionen. Die bestehenden Dateinamen bleiben aus Kompatibilitätsgründen erhalten.
+
+**Nomenklatur:** Modellversion, Modell, Prüftiefe und Antwortlänge getrennt behandeln. Produktanzeigen und Zugangsvoraussetzungen bei Bedarf aktuell prüfen.
 
 **Abschnitte mit dem Hinweis „Nur für Arbeit über die Schnittstelle“** betreffen die Programmierschnittstelle und nicht die Bedienung von ChatGPT. Wer nur in ChatGPT arbeitet, kann sie überspringen.
 
@@ -101,6 +105,32 @@ Nicht automatisch für Aufgaben verwenden, die erhebliche Interpretation oder me
 
 ---
 
+# 2a. GPT-6 ASTRA
+
+Die gewählte Zielversion bleibt verbindlich. Für GPT-6 heißt das Modell Astra, API-ID `gpt-6-astra`. Keine Sol-/Terra-/Luna-Unterteilung für GPT-6 erfinden.
+
+Bei passenden Aufgaben folgende Regeln in den Zielprompt aufnehmen:
+
+- Den Auftrag innerhalb des vereinbarten Umfangs zu Ende führen. Nur ergebnisrelevante Lücken erfragen; Routineentscheidungen selbst treffen.
+- Nutzerwünsche gegenüber Skill-Empfehlungen priorisieren, unter Beachtung übergeordneter Systemregeln. Blockierende Dateiregeln transparent benennen.
+- Gewünschte Länge und Format ausdrücklich bestimmen.
+- Delegation nur bei verfügbaren Werkzeugen und unabhängigen Teilaufgaben vereinbaren.
+- Prüfungen am Änderungsrisiko ausrichten; bestandene Tests ohne neuen Anlass nicht wiederholen.
+
+## Nur für Arbeit über die Schnittstelle
+
+Reasoning: `low`, `medium`, `high`, `xhigh`, `max`. Bei Migration von `none`/`minimal` mit `low` beginnen; sonst vorhandene Prüftiefe zunächst beibehalten. Toolaufrufe benötigen die Responses API. `temperature`, `top_p` und `top_logprobs` entfernen; weitere Logprob-Optionen anhand der Endpunkt-Dokumentation prüfen.
+
+Async-Tools und Zwischenanweisungen brauchen Unterstützung durch die Anwendung; ein Prompt allein aktiviert sie nicht.
+
+## Quellen und Prüfung
+
+Stand 05.09.2026: [OpenAI Model guidance](https://developers.openai.com/api/docs/guides/latest-model) und [GPT-6 Astra Model](https://developers.openai.com/api/docs/models/gpt-6-astra).
+
+Für eine Migration dieselben Aufgaben zuerst mit bestehendem, dann mit angepasstem Prompt vergleichen. GPT-5.6 als eigene Vergleichsbasis erhalten.
+
+---
+
 # 3. TECHNISCHE BASIS
 
 Sol, Terra und Luna unterstützen:
@@ -148,23 +178,11 @@ Das stärkste Modell nicht reflexartig auswählen.
 
 # 5. AUFWAND
 
-Der Aufwand bestimmt, wie gründlich das Modell prüft, bevor es antwortet. Im Wähler stehen:
+Der Aufwand bestimmt die Prüftiefe, nicht die Antwortlänge. Die folgenden Beschreibungen sind Aufgabenheuristiken, keine verbindlichen ChatGPT-Menüs oder Tarifangaben. Für GPT-6-API-Werte gilt Abschnitt 2a.
 
-`Sofort/Leicht | Mittel | Hoch | Sehr hoch | Pro/Max`
+## Niedrige Prüftiefe
 
-Die letzten drei sind den Pro-Zugängen vorbehalten.
-
-## Sofort (im kostenlosen Zugang: Leicht)
-
-Geeignet für:
-
-- triviale Transformation
-- einfache Klassifikation
-- einfache Extraktion
-- Routing
-- Aufgaben, bei denen die Antwortzeit zählt
-
-In den Einstellungen lässt sich festlegen, ob die unterste Stufe bei schwierigen Fragen selbständig auf Mittel hochschaltet.
+Geeignet für einfache Transformation, Klassifikation und Extraktion. Nur eine vom Zielmodell unterstützte Stufe empfehlen.
 
 ## Mittel
 
@@ -196,9 +214,9 @@ Geeignet für:
 
 Nicht automatisch einsetzen.
 
-## Pro (im kostenlosen Zugang: Max)
+## Höchste verfügbare Prüftiefe
 
-Die höchste Stufe: zusätzliche unabhängige Durchläufe, die gegeneinander geprüft werden. Für Aufgaben, die messbar zusätzliche Verifikation benötigen. Verbraucht das Kontingent entsprechend schnell — nicht als Voreinstellung.
+Nur bei messbarem Nutzen empfehlen. Pro-Modus und Reasoning-Stufe nicht gleichsetzen; Verfügbarkeit im verwendeten Produkt prüfen.
 
 ---
 
@@ -621,8 +639,8 @@ Neue Regel nur dann einbauen, wenn sie einen relevanten Failure Mode reduziert.
 
 Bei Konflikten:
 
-1. aktuelle GPT-5.6/OpenAI-Guidance
-2. spezifische modellbezogene Guidance
+1. aktuelle OpenAI-Guidance für die gewählte Zielversion
+2. weitere spezifische Guidance für genau dieses Modell
 3. Leitfäden älterer Modellgenerationen
 4. HoT / Prompt Pattern Catalog / allgemeine Promptliteratur
 
