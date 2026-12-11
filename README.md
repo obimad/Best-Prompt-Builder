@@ -1,4 +1,4 @@
-# Best Prompt Builder 5.6
+# Best Prompt Builder
 
 Ein Assistent, dessen einzige Aufgabe es ist, **Ihre Prompts zu bauen und zu verbessern**. Sie
 beschreiben, was Sie erreichen wollen; er liefert den fertigen Prompt, sagt welches Modell und
@@ -6,7 +6,8 @@ welcher Aufwand dazu passen und findet die Stellen, an denen ein bestehender Pro
 Weg steht.
 
 Hier liegen die Bauteile, mit denen Sie ihn sich in Ihrem eigenen ChatGPT-Arbeitsbereich anlegen:
-ein Masterprompt und drei Wissensdateien.
+ein Masterprompt und drei Wissensdateien. **Stand 11.12.2026**, ausgerichtet auf die GPT-6-Familie
+(Sol, Terra, Astra, Luna).
 
 **➜ [Anleitung und alle Dateien im Browser öffnen](https://obimad.github.io/Best-Prompt-Builder/)**
 
@@ -21,7 +22,7 @@ Bonusmaterial aus dem Online-Seminar
 |---|---|
 | **Prompts bauen** | Aus einer Aufgabenbeschreibung wird ein vollständiger Prompt — nur mit den Bausteinen, die diese Aufgabe wirklich braucht. |
 | **Prompts reparieren** | Sie geben einen Prompt hinein, der nicht liefert. Er benennt die Ursache, die betroffene Stelle und die kleinste Korrektur. |
-| **Modell und Aufwand empfehlen** | Sol, Terra oder Luna — und welche Aufwandstufe. Nicht automatisch das stärkste Modell. |
+| **Modell und Aufwand empfehlen** | Sol, Terra, Astra oder Luna — und welche Aufwandstufe. Nicht automatisch das stärkste Modell. |
 | **Steuerliches sauber halten** | Bei steuerlichen Prompts schaltet er den Fachstandard zu: Rechtsstand, Normenhierarchie, keine erfundenen Fundstellen. |
 
 Der Leitsatz dahinter steht in der Wissensbasis: nicht maximales Prompting, sondern **minimale
@@ -32,26 +33,27 @@ besserer.
 
 | Datei | Wohin |
 |---|---|
-| [`Masterprompt.md`](Bonus-Prompt-Baumeister/Masterprompt.md) | In das Feld **Anweisungen**. Nichts davon muss ausgefüllt werden. |
-| [`Best Prompt Builder 5.6 Knowledge.md`](Bonus-Prompt-Baumeister/Best%20Prompt%20Builder%205.6%20Knowledge.md) | Unter **Wissen** hochladen. Modellfamilie, Prompt-Architektur, Aufwand, Agentik, Migration. |
-| [`Tax Box Prompting 5.6.md`](Bonus-Prompt-Baumeister/Tax%20Box%20Prompting%205.6.md) | Unter **Wissen** hochladen. Fachstandard für steuerliche Prompts. |
-| [`Best Prompt Builder 5.6 Evals.md`](Bonus-Prompt-Baumeister/Best%20Prompt%20Builder%205.6%20Evals.md) | Unter **Wissen** hochladen. Testsets, Scorecard, Regressionstests. |
+| [`Masterprompt.md`](Bonus-Prompt-Baumeister/Masterprompt.md) | Als **Projektanweisung** (beim Agenten: Anweisungen). Nichts davon muss ausgefüllt werden. |
+| [`Best Prompt Builder Knowledge.md`](Bonus-Prompt-Baumeister/Best%20Prompt%20Builder%20Knowledge.md) | Als **Quelle** hinzufügen. Modellfamilie, Prompt-Architektur, Aufwand, Agentik, Migration. |
+| [`Tax Box Prompting.md`](Bonus-Prompt-Baumeister/Tax%20Box%20Prompting.md) | Als **Quelle** hinzufügen. Fachstandard für steuerliche Prompts. |
+| [`Best Prompt Builder Evals.md`](Bonus-Prompt-Baumeister/Best%20Prompt%20Builder%20Evals.md) | Als **Quelle** hinzufügen. Testsets, Scorecard, Regressionstests. |
 
-Die Dateinamen bleiben, wie sie sind — der Masterprompt spricht die Wissensdateien darunter an. **Wer
-sie umbenennt, entkoppelt sie.**
+Die Dateinamen tragen keine Versionsnummer und bleiben, wie sie sind — der Masterprompt spricht die
+Wissensdateien darunter an. **Wer sie umbenennt, entkoppelt sie.** Den Stand der Fassung nennt der Kopf
+jeder Datei. Wer ältere Dateien (Fassung 5.6 oder 6.0) verwendet, ersetzt sie durch diese.
 
 ## Einrichten
 
-Drei Wege, ausführlich beschrieben in der
-[Anleitungsseite](https://obimad.github.io/Best-Prompt-Builder/):
+Zwei Wege, ausführlich beschrieben in der
+[Anleitungsseite](https://obimad.github.io/Best-Prompt-Builder/). Einen eigenen GPT anzulegen ist keine
+Option mehr: Custom GPTs laufen am 11.12.2026 aus (Enterprise mit genehmigtem Aufschub und FedRAMP:
+28.02.2027).
 
-- **Als Custom GPT** — die passende Form. Rund zwanzig Minuten. Setzt Business, Enterprise oder Edu
-  voraus und dort die Berechtigung, eigene GPTs anzulegen.
-- **Als Projekt** — der Ersatzweg ohne diese Berechtigung. Masterprompt als Projektanweisung, die drei
-  Dateien als Wissensdateien. Kommt erstaunlich nah heran, ist aber nicht teilbar.
-- **Als Agent** — funktional kein Gewinn: Der Assistent holt nichts und löst nichts aus. Sinnvoll nur,
-  wenn im Arbeitsbereich GPTs gesperrt und Agenten freigegeben sind, oder wenn Sie ohnehin Fachagenten
-  betreiben und den steuerlichen Fachstandard als wiederverwendbaren Skill pflegen wollen.
+- **Als Projekt** — der empfohlene Weg. Masterprompt als Projektanweisung, die drei Dateien als Quellen,
+  Erinnerung auf „Nur Projekt-Erinnerung“. Geht in jedem Zugang mit Projekten, ist aber nicht teilbar.
+- **Als Agent** (Business, Enterprise, Edu) — funktional kein Gewinn: Der Assistent holt nichts und löst
+  nichts aus. Sinnvoll nur, wenn Sie ihn im Arbeitsbereich teilen wollen, oder wenn Sie ohnehin
+  Fachagenten betreiben und den steuerlichen Fachstandard als wiederverwendbaren Skill pflegen wollen.
 
 Vor der Freigabe drei Proben — die zweite ist die aussagekräftigste: Geben Sie einen aufgeblähten
 Prompt hinein, in dem eine Regel dreimal steht. Bestanden ist sie, wenn die Dopplung benannt und
@@ -85,11 +87,11 @@ Dritte. Und die Unterscheidung, an der im Alltag am meisten hängt: **eine Auff�
 Fehler.** Anomalie, Risikoindikator, Klärungsbedarf und belastbares Ergebnis sind vier verschiedene
 Dinge.
 
-Modellnamen, Aufwandstufen und Zugangsvoraussetzungen sind Stand August 2026 und ändern sich. Vor
+Modellnamen, Aufwandstufen und Zugangsvoraussetzungen sind Stand Dezember 2026 und ändern sich. Vor
 dem Einsatz erneut prüfen.
 
 ## Lizenz
 
 [Creative Commons Attribution 4.0 International](LICENSE) (CC BY 4.0). Weitergabe und Bearbeitung
-sind erlaubt, auch kommerziell, solange die Herkunft genannt wird: Best Prompt Builder 5.6,
+sind erlaubt, auch kommerziell, solange die Herkunft genannt wird: Best Prompt Builder,
 Bonusmaterial aus dem Seminar „ChatGPT im Rechnungswesen".

@@ -1,6 +1,6 @@
-# TAX BOX PROMPTING 5.6
+# TAX BOX PROMPTING
 
-**Zweck:** Fachstandard für steuerliche Prompt-Erstellung innerhalb von Best Prompt Builder 5.6.
+**Zweck:** Fachstandard für steuerliche Prompt-Erstellung innerhalb des Best Prompt Builder.
 
 **Zuschnitt:** Diese Fassung ist auf die Arbeit **im Unternehmen** geschrieben — Rechnungswesen, Controlling, Steuerabteilung, steuerliche Beratung. Der Blick geht immer vom Unternehmen aus.
 
@@ -26,7 +26,7 @@ Wenn der Nutzer ausdrücklich „Tax Box“ verlangt, ist der Modus zwingend akt
 
 ---
 
-# 1. TAX BOX OBJECTIVE
+# 1. TAX BOX ZIEL
 
 Ziel ist eine:
 
@@ -208,7 +208,7 @@ Wenn B vorliegt → Ergebnis Y.**
 
 ---
 
-# 9. EVIDENCE CHAIN
+# 9. BELEGE CHAIN
 
 Für wesentliche steuerliche Aussagen möglichst:
 
@@ -380,7 +380,7 @@ Nicht nach dem ersten passenden Treffer stoppen, wenn ranghöhere oder widerspre
 
 ---
 
-# 16. AGENCY
+# 16. SELBSTSTÄNDIGKEIT
 
 Keine freien Annahmen zu entscheidungserheblichen Tatsachen.
 
@@ -413,7 +413,7 @@ Sehr komplexe Mehrnormen- oder Streitfragen:
 
 Routineextraktion aus Steuerunterlagen:
 
-- Terra oder Luna
+- Luna oder Sol
 - unterste Stufe bis Mittel
 
 Den Aufwand nicht allein wegen der Domäne maximieren. Entscheidend ist, was passiert, wenn die Aussage falsch ist — nicht, dass es sich um Steuerrecht handelt.
@@ -422,15 +422,15 @@ Den Aufwand nicht allein wegen der Domäne maximieren. Entscheidend ist, was pas
 
 # 18. TAX BOX PROMPT TEMPLATE
 
-OBJECTIVE:
+ZIEL:
 
 Erstelle eine fachlich belastbare steuerliche Würdigung zu [THEMA] für [ZWECK/PERSPEKTIVE].
 
-CONTEXT:
+KONTEXT:
 
 [SACHVERHALT]
 
-DOMAIN CONSTRAINTS:
+GRENZEN:
 
 - Deutsches Steuerrecht.
 - Rechtsstand: [DATUM / zu verifizieren].
@@ -439,13 +439,13 @@ DOMAIN CONSTRAINTS:
 - Keine erfundenen Fundstellen.
 - Entscheidungserhebliche Sachverhaltslücken sichtbar markieren.
 
-EVIDENCE:
+BELEGE:
 
 - Primärquellen priorisieren.
 - Jede wesentliche Aussage soweit möglich einer belastbaren Quelle oder Tatsachengrundlage zuordnen.
 - Nicht verifizierbare Fundstellen als [Nicht verifiziert] kennzeichnen.
 
-VERIFICATION:
+PRÜFUNG:
 
 Prüfe intern:
 - einschlägige Normen,
@@ -458,7 +458,7 @@ Prüfe intern:
 
 Keine private Gedankenkette ausgeben.
 
-OUTPUT:
+AUSGABEFORMAT:
 
 1. Kurzbefund, maximal 3 Sätze.
 2. Prüfmatrix: Punkt | Norm/Quelle | Sachverhalt | Würdigung | Unsicherheit | Folgehandlung.
@@ -466,7 +466,7 @@ OUTPUT:
 4. Gegenauffassungen, soweit relevant.
 5. Quellen.
 
-AGENCY:
+SELBSTSTÄNDIGKEIT:
 
 Keine freien Annahmen zu entscheidungserheblichen Tatsachen. Bei offenen Tatsachen bedingte Ergebnisse formulieren, soweit möglich.
 

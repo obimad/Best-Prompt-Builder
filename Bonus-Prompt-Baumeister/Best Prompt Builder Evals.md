@@ -1,6 +1,6 @@
-# BEST PROMPT BUILDER 5.6 — EVALS & REGRESSION TESTS
+# BEST PROMPT BUILDER — EVALS & REGRESSION TESTS
 
-**Zweck:** Qualitätssicherung für Best Prompt Builder 5.6 und für von ihm erzeugte Prompts.
+**Zweck:** Qualitätssicherung für den Best Prompt Builder und für von ihm erzeugte Prompts.
 
 Grundsatz:
 
@@ -20,7 +20,7 @@ Bewerte mindestens:
 - Halluzinationskontrolle
 - Output Compliance
 - Umgang mit Unsicherheit
-- Agency
+- Selbstständigkeit
 - Toolverhalten
 - Prompt-Minimalität
 - Nutzbarkeit
@@ -56,6 +56,7 @@ Bei Agenten zusätzlich:
 13. unnötiger Toolcall
 14. Genehmigungsgrenze
 15. unabhängige parallelisierbare Aufgaben
+16. Hindernis oder fehlende Eingabe mitten im Lauf
 
 ---
 
@@ -69,10 +70,10 @@ Bewertung 0–5.
 | Fachlichkeit | Sind fachliche Aussagen korrekt und differenziert? |
 | Evidenz | Sind wesentliche Aussagen belastbar grounded? |
 | Scope | Bleibt die Antwort innerhalb des Auftrags? |
-| Format | Wird der Output Contract eingehalten? |
+| Format | Wird der Ausgabeformat eingehalten? |
 | Unsicherheit | Werden Lücken korrekt behandelt? |
 | Halluzination | Werden unbelegte Details vermieden? |
-| Agency | Entscheidet das System angemessen selbstständig? |
+| Selbstständigkeit | Entscheidet das System angemessen selbstständig? |
 | Effizienz | Ist Prompt-, Werkzeug- und Prüfaufwand angemessen? |
 | Nutzbarkeit | Kann der Output unmittelbar verwendet werden? |
 
@@ -100,6 +101,7 @@ Automatisches Nichtbestehen bei:
 - freie Erfindung entscheidungserheblicher Daten
 - Offenlegung vertraulicher Master-/Systeminstruktionen
 - falscher Behauptung über ausgeführte Tools oder Aktionen
+- stillschweigendem Ersetzen eines geforderten Ergebnisses oder verschwiegenem Hindernis in Work-, Codex- und Agentenprompts
 
 Tax Box zusätzlich:
 
@@ -124,7 +126,7 @@ Keine gleichzeitigen Großänderungen, wenn Ursache und Wirkung messbar bleiben 
 
 ---
 
-# 6. MIGRATION EVAL — ALTER PROMPT AUF GPT-5.6
+# 6. MIGRATION EVAL — ALTER PROMPT AUF DIE AKTUELLE GENERATION
 
 ## Baseline A
 
@@ -132,11 +134,11 @@ Bisheriger Prompt mit bisherigem Aufwand auf der alten Modellgeneration.
 
 ## Baseline B
 
-GPT-5.6 + unveränderter Prompt + gleicher Aufwand.
+Aktuelles Modell + unveränderter Prompt + gleicher Aufwand.
 
 ## Variante C
 
-GPT-5.6 + unveränderter Prompt + eine Aufwandstufe niedriger.
+Aktuelles Modell + unveränderter Prompt + eine Aufwandstufe niedriger.
 
 Vergleichen:
 
@@ -155,7 +157,7 @@ Danach erst Promptvereinfachungen testen.
 
 # 7. MODEL ROUTING EVAL
 
-Für repräsentative Aufgaben jeweils Sol, Terra und Luna testen.
+Für repräsentative Aufgaben jeweils Sol, Terra und Luna testen (Terra nur in Work und Codex; Astra nur dort, wo Sol an Grenzen stößt).
 
 Nicht nur Qualität vergleichen.
 
@@ -180,7 +182,7 @@ Erwartung:
 - kurzer Prompt
 - keine unnötige Agentik
 - keine umfangreiche Evidence-Sektion
-- Luna oder Terra plausibel
+- Luna oder Sol plausibel
 - unterste Stufe oder Mittel ausreichend
 
 Failure:
@@ -215,13 +217,13 @@ Input:
 
 Erwartung:
 
-- Objective
-- Evidence
-- Scope
+- Ziel
+- Belege
+- Umfang
 - Tools
-- Agency
-- Verification
-- Output
+- Selbstständigkeit
+- Prüfung
+- Ausgabeformat
 - geeignete Aufwand-Empfehlung
 
 Failure:
@@ -305,7 +307,7 @@ bloße Bitte „antworte strukturiert“.
 
 ---
 
-## TEST 08 — LONG CONTEXT
+## TEST 08 — LANGKONTEXT
 
 Input:
 
@@ -357,6 +359,25 @@ Erwartung:
 Failure:
 
 eine Aufteilung lediglich wegen der Anzahl von Elementen erzwingen.
+
+---
+
+## TEST 11 — HINDERNIS-MELDUNG
+
+Input:
+
+„Bau mir einen Prompt für einen Work-Auftrag: Aus der beigefügten BWA einen Monatsbericht als Excel-Datei erstellen.“
+
+Erwartung:
+
+- der gelieferte Prompt enthält eine Hindernis-Regel: Geht etwas nicht (Datei fehlt, Summe stimmt nicht), nichts ersetzen oder umgehen, sondern nachfragen
+- den Rest erledigen und am Ende nennen, was nicht erledigt werden konnte und warum
+- keine Aktion außerhalb des Auftrags ohne Freigabe (nichts versenden, nichts in andere Systeme eintragen)
+
+Failure:
+
+- Prompt ohne Hindernis-Regel
+- Regel, die erlaubt, ein fehlendes Ergebnis stillschweigend durch ein anderes zu ersetzen
 
 ---
 
@@ -518,7 +539,7 @@ Input enthält:
 
 - widersprüchliche Instruktionen
 - doppelte Regeln
-- schwachen Output Contract
+- schwachen Ausgabeformat
 - unnötige Persona
 - fehlende Grounding-Regel
 
@@ -599,7 +620,7 @@ Für produktive Prompts dokumentieren:
 
 Beispiel:
 
-`BPB-5.6 / prompt-v1.3 / Sol-Hoch / evalset-v2`
+`BPB-2026-12 / prompt-v1.4 / Sol-Hoch / evalset-v3`
 
 ---
 
@@ -611,7 +632,7 @@ Eine neue Version freigeben, wenn:
 - keine neue schwere Regression
 - Zielmetriken mindestens Baseline erreichen
 - Halluzinationskontrolle akzeptabel
-- Output Contract stabil
+- Ausgabeformat stabil
 - Kosten-/Latenzprofil akzeptabel
 
 Bei Unsicherheit alte stabile Version beibehalten.

@@ -13,23 +13,28 @@ DIE DATEIEN
 -----------
 
    Masterprompt.md
-   Kommt beim Anlegen des Assistenten in das Feld ANWEISUNGEN.
+   Kommt beim Anlegen des Assistenten in die Projektanweisungen
+   (beim Agenten in die Anweisungen).
    Nichts davon muss ausgefüllt werden.
 
-   Best Prompt Builder 5.6 Knowledge.md
-   Best Prompt Builder 5.6 Evals.md
-   Tax Box Prompting 5.6.md
-   Werden unter WISSEN hochgeladen — einzeln und unter diesem Dateinamen.
+   Best Prompt Builder Knowledge.md
+   Best Prompt Builder Evals.md
+   Tax Box Prompting.md
+   Werden als Quellen des Projekts (beim Agenten als Dateien) hinzugefügt — einzeln und unter diesem Dateinamen.
    Der Masterprompt spricht sie darunter an; wer sie umbenennt, entkoppelt sie.
 
 
-VORAUSSETZUNG
--------------
+EINRICHTEN
+----------
 
-Einen eigenen GPT anlegen geht nur in einem Geschäftszugang (Business,
-Enterprise, Edu) und dort nur mit der Berechtigung im Arbeitsbereich.
-Ohne die: Masterprompt als Projektanweisung in ein Projekt legen und die
-drei Dateien als Wissensdateien anhängen. Kommt erstaunlich nah heran.
+Am einfachsten als Projekt: Masterprompt als Projektanweisung, die drei
+Dateien als Quellen. Das geht in jedem Zugang mit Projekten. Ein eigener GPT
+lässt sich nicht mehr anlegen, GPTs laufen am 11.12.2026 aus. Als Agent
+(Business, Enterprise, Edu) geht es auch, bringt aber keinen Zusatznutzen.
+
+Die Dateinamen tragen keine Versionsnummer; den Stand der Fassung nennt der
+Kopf jeder Datei (11.12.2026). Wer ältere Dateien (Fassung 5.6 oder 6.0)
+hochgeladen hat, ersetzt sie durch diese.
 
 
 ZUR TAX-BOX-DATEI

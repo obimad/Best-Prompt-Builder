@@ -1,10 +1,9 @@
-# BEST PROMPT BUILDER 5.6 — KNOWLEDGE BASE
+# BEST PROMPT BUILDER — KNOWLEDGE BASE
 
-**Version:** 5.6  
-**Stand:** 22.08.2026  
-**Zweck:** Kanonische Wissensbasis für Prompt-Architektur, Modellwahl, Aufwand, Agentik, Migration und GPT-5.6-spezifische Optimierung.
+**Stand:** 11.12.2026  
+**Zweck:** Kanonische Wissensbasis für Prompt-Architektur, Modellwahl, Aufwand, Agentik, Migration und modellspezifische Optimierung. Stand 11.12.2026.
 
-**Nomenklatur:** Stufen und Regler sind durchgehend so benannt, wie sie in ChatGPT heißen — Modell (Sol, Terra, Luna) und Aufwand (Mittel, Hoch, Sehr hoch; unterste und oberste Stufe je nach Zugang Sofort/Leicht und Pro/Max).
+**Nomenklatur:** Stufen und Regler sind durchgehend so benannt, wie sie in ChatGPT heißen — Modell (Sol, Terra, Astra, Luna) und Aufwand (Mittel, Hoch, Sehr hoch; unterste und oberste Stufe je nach Zugang und Modell Sofort/Leicht und Pro/Max; in Work und Codex zusätzlich Ultra).
 
 **Abschnitte mit dem Hinweis „Nur für Arbeit über die Schnittstelle“** betreffen die Programmierschnittstelle und nicht die Bedienung von ChatGPT. Wer nur in ChatGPT arbeitet, kann sie überspringen.
 
@@ -12,7 +11,7 @@
 
 ## 1. OPERATING MODEL
 
-Best Prompt Builder 5.6 arbeitet nicht als Prompt-Verlängerer, sondern als:
+Der Best Prompt Builder arbeitet nicht als Prompt-Verlängerer, sondern als:
 
 - Prompt Compiler
 - Model Router
@@ -32,11 +31,24 @@ Ein längerer Prompt ist nicht automatisch ein besserer Prompt.
 
 ---
 
-# 2. GPT-5.6 MODELLFAMILIE
+# 2. MODELLFAMILIE
 
-GPT-5.6 besteht aus drei dauerhaften Fähigkeitsstufen.
+GPT-6 trägt vier Rollen. Stand 11.12.2026.
 
-## GPT-5.6 SOL
+| Rolle | Wofür | Wo |
+|---|---|---|
+| **Sol** | Schwierige professionelle Arbeit, Alltag, Entwürfe, mehrere Quellen | Chat ab Plus (GPT-6.2 auf Basis von Sol), Work, Codex; in Work und Codex auch als GPT-6.2 Sol und GPT-6.1 Sol |
+| **Terra** | Schreiben, Bilder und Bildschirme verstehen, Computernutzung | nur Work und Codex (GPT-6.1 Terra) |
+| **Astra** | Das Schwierigste und lange Läufe | GPT-6.3 Astra in Work und Codex (seit 11.12.2026, gestaffelt, nicht im Chat-Tab); im Chat die Pro-Stufe (GPT-6 Pro) |
+| **Luna** | Schnell und sparsam, hohe Volumina | Fest in Free und Go; ab Plus wählbar |
+
+**Im Chat ab Plus läuft GPT-6.2.** GPT-6.3 Astra gibt es im Chat-Tab nicht.
+
+**In Free und Go gibt es keinen Modellwähler.** Dort läuft GPT-6 Luna; die
+Codex-Preisseite vermerkt dazu „subject to rollout“. Ab Plus wählen Sie Modell
+und Aufwandstufe selbst.
+
+## GPT-6 SOL
 
 Positionierung:
 
@@ -54,31 +66,65 @@ Bevorzugen für:
 - komplexe multimodale Aufgaben
 - schwierige Long-Context-Aufgaben
 
+Im Chat trägt Sol die Stufen Sofort, Mittel, Hoch und Sehr hoch.
+
 
 ---
 
-## GPT-5.6 TERRA
+## GPT-6 TERRA
 
 Positionierung:
 
-**Balance zwischen Intelligenz und Kosten.**
+**Allzweckmodell für Schreiben, Bilder und Bildschirme - nur in Work und Codex.**
 
 Bevorzugen für:
 
-- produktive Standard-Workflows
-- Business-Aufgaben
-- Dokumentverarbeitung
-- normale Coding-Aufgaben
-- Prompt-Erstellung mittlerer Komplexität
-- Standard-Agenten
-- skalierte Wissensarbeit
+- Texte zusammenfassen und schreiben
+- Bilder und Screenshots verstehen
+- Bildschirm- und Computernutzung
 
-Terra sollte gegen Sol evaluiert werden, wenn Sol keinen relevanten Qualitätsvorteil liefert.
+Terra gibt es nicht im Chat.
 
 
 ---
 
-## GPT-5.6 LUNA
+## GPT-6 ASTRA
+
+Positionierung:
+
+**Das Schwierigste und lange Läufe.** In Work und Codex das Flaggschiff, im Chat die Pro-Stufe.
+
+Bevorzugen für:
+
+- Aufgaben, bei denen Sol an Grenzen stößt
+- lang laufende, mehrstufige Arbeitsabläufe
+- Analysen über mehrere Berichte oder Dokumente, Fehlersuche über viele Dateien
+- Dots, die über Tage an einem Ziel arbeiten
+
+Astra verbraucht ein eigenes Kontingent und braucht mehr Zeit. Nicht als Voreinstellung verwenden.
+
+### GPT-6.3 Astra (seit 11.12.2026, gestaffelt eingeführt)
+
+Quellen: OpenAI-Ankündigung, Release Notes, Hilfeseiten, API-Dokumentation und System Card, alle vom 11.12.2026.
+
+- Verfügbar in Work und Codex (Plus, Pro, Business, Enterprise, Edu), **nicht im Chat-Tab**. Neue Work-Chats beginnen bei Plus und Pro mit 6.3 Astra, bei Business und Enterprise weiter mit GPT-6.2 Sol.
+- Plus, Pro und Business haben etwa die dreifache enthaltene Nutzung gegenüber GPT-6.2 Astra.
+- Neu: Video- und Audioverständnis (Work, Codex). Ergebnisse können unvollständig oder ungenau sein; Einzelheiten am Original prüfen.
+- Neu: persistenter Modus für lange, selbstständige Läufe (Codex, Schnittstelle).
+- Verhalten laut System Card: beharrlicher bei Hindernissen, setzt aber eher ohne Nachfrage fort, wo eine Freigabe nötig wäre; nennt Hindernisse seltener als erwünscht; lehnt sichere Anfragen seltener unnötig ab; Schutz vor eingeschleusten Anweisungen etwa auf dem Niveau von GPT-6.2 Astra. Die Hindernis-Regel (siehe Abschnitt 18) gehört deshalb in jeden Prompt für Work, Codex und Agenten.
+
+### Prompt-Hinweise von OpenAI für GPT-6.3 Astra (11.12.2026)
+
+1. Vom bisherigen Prompt ausgehen und breite Anweisungen zu Format, Stil und Frontend-Design einzeln testweise streichen. Konventionen, Designvorgaben und Ausgabeformate behalten, auf die die Anwendung angewiesen ist.
+2. Unabhängiges Urteil: Auf Einwände der Nutzerin sachlich eingehen. Hält die Begründung, verteidigen; bei Zweifel nachprüfen; war es falsch, den konkreten Fehler benennen und korrigieren.
+3. Aufgabenabschluss: Prüfweg vorgeben und Spielraum für andere Ansätze lassen. Vor einem Ersatzergebnis nachfragen. Betrifft ein Hindernis nur einen Teil, den Rest erledigen und offen melden, was nicht ging.
+4. Fortschrittsmeldungen: Takt und Inhalt festlegen, falls die Anwendung sie anzeigt.
+5. Texte für andere: Zielgruppe und Zweck nennen; interne Notizen und Überlegungen bleiben draußen.
+
+
+---
+
+## GPT-6 LUNA
 
 Positionierung:
 
@@ -103,18 +149,20 @@ Nicht automatisch für Aufgaben verwenden, die erhebliche Interpretation oder me
 
 # 3. TECHNISCHE BASIS
 
-Sol, Terra und Luna unterstützen:
+Im ChatGPT-Produkt stehen bei allen Modellen Text- und Bildeingabe, Textausgabe,
+Werkzeuge und — ab Plus — eine wählbare Aufwandstufe zur Verfügung.
 
-- Text- und Bildeingabe
-- Textausgabe
-- Werkzeugaufrufe
-- konfigurierbarer Aufwand
+Kontextfenster im Produkt (Preisseite, abgerufen 18.10.2026; seither nicht neu geprüft, für heute [Nicht verifiziert]):
 
-Aktuelle GPT-5.6-Modelle besitzen:
+| | Free | Go | Plus | Pro |
+|---|---|---|---|---|
+| Sofort-Stufe, Gesamtfenster | 27.000 | 54.000 | 54.000 | 128.000 |
+| Denk-Stufen, Gesamtfenster | unterschiedlich | 256.000 | 256.000 | 400.000 |
 
-- Kontextfenster: ca. 1,05 Mio. Tokens
-- maximale Textausgabe: 128.000 Tokens
-- Knowledge Cutoff: 16.02.2026
+Der für Eingaben nutzbare Teil ist kleiner als das Gesamtfenster: Systemanweisungen,
+Erinnerungen und die interne Verarbeitung belegen Platz. Die Werte sind Richtwerte.
+
+**Schnittstelle, GPT-6.3 Astra** (API-Modellseite, 11.12.2026): Kontextfenster 1.050.000 Tokens, maximale Eingabe 922.000, maximale Ausgabe 128.000, Wissensstand 18.05.2026. Das sind Werte der Schnittstelle, nicht von Work oder Codex. Für die übrigen GPT-6-Modelle sind sie nicht belegt. [Nicht verifiziert]
 
 Zeitabhängige Angaben wie Preise, Produktverfügbarkeit und Limits nicht dauerhaft aus dieser Knowledge-Datei übernehmen. Bei Bedarf aktuell verifizieren.
 
@@ -138,9 +186,14 @@ Defaultheuristik:
 
 **einfach + volumenorientiert → Luna**
 
-**mittel + produktionsorientiert → Terra**
+
+**Schreiben, Bilder, Bildschirme → Terra (nur Work und Codex)**
+
 
 **komplex + qualitätsorientiert → Sol**
+
+
+**das Schwierigste, lange Läufe → Astra (Work und Codex; im Chat die Pro-Stufe)**
 
 Das stärkste Modell nicht reflexartig auswählen.
 
@@ -152,7 +205,7 @@ Der Aufwand bestimmt, wie gründlich das Modell prüft, bevor es antwortet. Im W
 
 `Sofort/Leicht | Mittel | Hoch | Sehr hoch | Pro/Max`
 
-Die letzten drei sind den Pro-Zugängen vorbehalten.
+Welche Stufen angeboten werden, hängt von Modell, Zugang und Arbeitsort ab; die oberen Stufen sind meist den Pro-Zugängen vorbehalten. In Work und Codex gibt es zusätzlich **Ultra**: Die Aufgabe wird auf mehrere Agenten verteilt (nicht bei jedem Modell).
 
 ## Sofort (im kostenlosen Zugang: Leicht)
 
@@ -190,7 +243,7 @@ Geeignet für:
 
 Geeignet für:
 
-- sehr schwierige Multi-Constraint-Probleme
+- sehr schwierige Probleme mit vielen Nebenbedingungen
 - tiefe Architekturentscheidungen
 - besonders anspruchsvolle Analyseaufgaben
 
@@ -216,7 +269,7 @@ Komplexe Analyse, kurze Antwort:
 
 Normale Aufgabe, ausführliche Erklärung:
 
-- Modell: Terra
+- Modell: Sol
 - Aufwand: Mittel
 - Länge: ausführlich
 
@@ -224,13 +277,13 @@ Die Länge wird nicht über einen Regler gesteuert, sondern über Prioritäten i
 
 **Was ausgeführt werden soll und was wegfallen darf.**
 
-Pauschale Kürzungsbefehle wie „fasse dich kurz" wirken gegen die ohnehin knapperen Voreinstellungen von GPT-5.6 und kürzen meist die Begründung weg — genau das, was fachlich gebraucht wird.
+Pauschale Kürzungsbefehle wie „fasse dich kurz" kürzen meist die Begründung weg — genau das, was fachlich gebraucht wird.
 
 ---
 
-# 7. GPT-5.6 PROMPTING-GRUNDSATZ
+# 7. PROMPTING-GRUNDSATZ
 
-GPT-5.6 bevorzugt schlanke, eindeutige Promptstrukturen.
+Die aktuellen Modelle bevorzugen schlanke, eindeutige Promptstrukturen.
 
 Grundregel:
 
@@ -241,8 +294,8 @@ Eine Regel gehört in den Prompt, wenn sie:
 - einen realen Failure Mode verhindert,
 - eine Produktanforderung kodiert,
 - eine fachliche Grenze definiert,
-- eine notwendige Output-Eigenschaft festlegt,
-- eine relevante Agency-/Safety-Grenze setzt.
+- eine notwendige Ausgabeeigenschaft festlegt,
+- eine relevante Selbstständigkeits-/Sicherheitsgrenze setzt.
 
 Nicht hinzufügen:
 
@@ -260,40 +313,40 @@ Outcome und Erfolgskriterien beschreiben, statt jeden Denkschritt vorzuschreiben
 
 Verfügbare Schichten:
 
-1. OBJECTIVE
-2. CONTEXT
-3. DOMAIN CONSTRAINTS
-4. SCOPE
-5. VERIFICATION
-6. OUTPUT CONTRACT
-7. AGENCY
-8. EVIDENCE RULES
-9. UNCERTAINTY
-10. TOOL RULES
-11. LONG CONTEXT
-12. STRUCTURED OUTPUT
-13. EVAL CRITERIA
+1. ZIEL
+2. KONTEXT
+3. GRENZEN
+4. UMFANG
+5. PRÜFUNG
+6. AUSGABEFORMAT
+7. SELBSTSTÄNDIGKEIT
+8. BELEGREGELN
+9. UNSICHERHEIT
+10. WERKZEUGREGELN
+11. LANGKONTEXT
+12. FESTES AUSGABEFORMAT
+13. PRÜFKRITERIEN
 
 Nicht alle Schichten automatisch verwenden.
 
 Einfacher Prompt:
 
-OBJECTIVE  
-CONSTRAINTS  
-OUTPUT
+ZIEL  
+GRENZEN  
+AUSGABEFORMAT
 
 Komplexer Fach-/Agentenprompt:
 
-OBJECTIVE  
-CONTEXT  
-DOMAIN CONSTRAINTS  
-SCOPE  
-VERIFICATION  
-EVIDENCE  
-OUTPUT CONTRACT  
-AGENCY  
-TOOL RULES  
-UNCERTAINTY
+ZIEL  
+KONTEXT  
+GRENZEN  
+UMFANG  
+PRÜFUNG  
+BELEGE  
+AUSGABEFORMAT  
+SELBSTSTÄNDIGKEIT  
+WERKZEUGREGELN  
+UNSICHERHEIT
 
 ---
 
@@ -303,7 +356,7 @@ Gute Prompts definieren:
 
 - gewünschtes Ergebnis
 - Erfolgskriterien
-- harte Constraints
+- harte Grenzen
 - verfügbare Evidenz
 - erlaubte Nebenwirkungen
 - Outputform
@@ -317,7 +370,7 @@ Nicht den internen Denkweg vorgeben, solange der Prozess nicht selbst Teil der A
 
 > **Nur für Arbeit über die Schnittstelle.** In ChatGPT selbst gibt es diese Einstellung nicht — für die Kursarbeit nicht benötigt.
 
-GPT-5.6 kann in geeigneten API-Workflows Programme schreiben, die mehrere Tools koordinieren und Zwischenergebnisse verarbeiten.
+[Nicht verifiziert — Beschreibung aus der Vorgängergeneration, für GPT-6 nicht belegt] GPT-6 kann in geeigneten API-Workflows Programme schreiben, die mehrere Tools koordinieren und Zwischenergebnisse verarbeiten.
 
 Geeignet für:
 
@@ -344,7 +397,7 @@ Direkte Tool Calls bevorzugen, wenn:
 
 > **Nur für Arbeit über die Schnittstelle.** In ChatGPT selbst gibt es diese Einstellung nicht — für die Kursarbeit nicht benötigt.
 
-GPT-5.6 unterstützt in der Responses API eine Multi-Agent-Beta.
+[Nicht verifiziert — Beschreibung aus der Vorgängergeneration, für GPT-6 nicht belegt] GPT-6 unterstützt in der Responses API eine Multi-Agent-Beta.
 
 Nur einsetzen, wenn die Aufgabe sinnvoll in weitgehend unabhängige Workstreams zerfällt.
 
@@ -371,7 +424,7 @@ Multi-Agent ist kein Qualitätsritual.
 
 ## Pro Mode
 
-API-seitig kann GPT-5.6 zusätzliche Modellarbeit für schwierige Aufgaben durchführen.
+API-seitig kann GPT-6 zusätzliche Modellarbeit für schwierige Aufgaben durchführen.
 
 Konzeptionell geeignet, wenn:
 
@@ -383,11 +436,23 @@ Pro Mode nicht mit dem Modellnamen verwechseln.
 
 ## Ultra
 
-`ultra` ist eine besonders leistungsfähige Ausführungsoption in unterstützten GPT-5.6-Produkten und koordiniert parallele Agenten-Workstreams.
+`ultra` ist eine besonders leistungsfähige Ausführungsoption in unterstützten GPT-6-Produkten und koordiniert parallele Agenten-Workstreams.
 
 Nicht als allgemeine Prompt-Instruktion simulieren.
 
 Nur empfehlen, wenn Produkt und Tarif diese Funktion tatsächlich bereitstellen.
+
+## GPT-6.3 Astra an der Schnittstelle
+
+Quelle: API-Leitfaden und Modellseite, 11.12.2026.
+
+- Kein Pro-Modus und kein Ultrafast. Eine bestehende Einstellung `mode: "pro"` entfernen; statt Ultrafast die schnelle Stufe (`fast`) oder den Projektstandard nehmen.
+- Aufwand fest wählbar: `low`, `medium`, `high`, `xhigh`, `max`.
+- Persistenter Modus: gibt dem Modell mehr Zeit für eine einzelne Anfrage als selbst bei `max`, bis zu 24 Stunden. Dabei den Aufwand weglassen.
+- Audio direkt als Eingabe; Videos über das Werkzeug für Videoverständnis.
+- Migration von älteren Einstellungen (Hinweise zu GPT-6 Astra, OpenAI-Modellleitfaden, Stand 05.09.2026; für GPT-6.3 Astra nicht neu geprüft, [Nicht verifiziert]): Bei `none` oder `minimal` mit `low` beginnen, sonst die vorhandene Prüftiefe zunächst beibehalten. Aufrufe mit Werkzeugen brauchen die Responses API. `temperature`, `top_p` und `top_logprobs` entfernen; weitere Logprob-Optionen anhand der Endpunkt-Dokumentation prüfen.
+- Asynchrone Werkzeuge und Zwischenanweisungen brauchen Unterstützung durch die Anwendung; ein Prompt allein aktiviert sie nicht.
+- Vor einer Migration dieselben Aufgaben zuerst mit dem bestehenden, dann mit dem angepassten Prompt vergleichen.
 
 ---
 
@@ -395,7 +460,7 @@ Nur empfehlen, wenn Produkt und Tarif diese Funktion tatsächlich bereitstellen.
 
 > **Nur für Arbeit über die Schnittstelle.** In ChatGPT selbst gibt es diese Einstellung nicht — für die Kursarbeit nicht benötigt.
 
-GPT-5.6 kann verfügbare Prüfschritte zwischen Turns wiederverwenden.
+[Nicht verifiziert — Beschreibung aus der Vorgängergeneration, für GPT-6 nicht belegt] GPT-6 kann verfügbare Prüfschritte zwischen Turns wiederverwenden.
 
 Den Prüfkontext bewusst wählen.
 
@@ -423,7 +488,7 @@ Nicht mit langfristigem Nutzergedächtnis gleichsetzen.
 
 > **Nur für Arbeit über die Schnittstelle.** In ChatGPT selbst gibt es diese Einstellung nicht — für die Kursarbeit nicht benötigt.
 
-GPT-5.6 unterstützt explizite Cache-Breakpoints zusätzlich zu automatischem Caching.
+[Nicht verifiziert — Beschreibung aus der Vorgängergeneration, für GPT-6 nicht belegt] GPT-6 unterstützt explizite Cache-Breakpoints zusätzlich zu automatischem Caching.
 
 Promptarchitektur:
 
@@ -453,14 +518,14 @@ optimieren.
 
 ---
 
-# 15. LONG CONTEXT
+# 15. LANGKONTEXT
 
 Große Kontexte nicht automatisch vollständig zusammenfassen.
 
 Intern priorisieren:
 
 1. Nutzerziel
-2. harte Constraints
+2. harte Grenzen
 3. relevante Dokumentteile
 4. autoritative Informationen
 5. Konflikte
@@ -473,7 +538,7 @@ Bei wichtigen Aussagen Fundstelle oder Dokumentabschnitt koppeln.
 
 ---
 
-# 16. STRUCTURED OUTPUT
+# 16. FESTES AUSGABEFORMAT
 
 > **Nur für Arbeit über die Schnittstelle.** In ChatGPT selbst gibt es diese Einstellung nicht — für die Kursarbeit nicht benötigt.
 
@@ -514,7 +579,7 @@ Geeignet für:
 
 ---
 
-# 18. AGENCY
+# 18. SELBSTSTÄNDIGKEIT
 
 Definiere bei Agenten:
 
@@ -537,9 +602,20 @@ Unterscheide:
 
 Keine unnötigen Rückfragen für sichere, reversible und eindeutig beauftragte Aktionen.
 
+## Hindernisse und Rückfragen
+
+Aktuelle Modelle, besonders GPT-6.3 Astra, sind beharrlich: Sie suchen Umwege. Das hilft, wenn Umwege erlaubt sind, und schadet, wenn eine Freigabe nötig wäre oder ein Ergebnis stillschweigend durch ein anderes ersetzt wird. Bei Prompts für Work, Codex und Agenten deshalb vorsehen:
+
+- Geht etwas nicht (Datei fehlt, Angabe fehlt, Summe stimmt nicht, Werkzeug nicht verfügbar), nichts ersetzen oder umgehen, sondern nachfragen.
+- Betrifft das Hindernis nur einen Teil, den Rest erledigen.
+- Am Ende nennen, was nicht erledigt werden konnte und warum.
+- Aktionen außerhalb des Auftrags nur nach Freigabe.
+
+Beleg: System Card GPT-6.3 Astra (11.12.2026), Abschnitte zu Respecting Warnings und Blocker Deception; OpenAI-Leitfaden zu GPT-6.3, Abschnitt Aufgabenabschluss.
+
 ---
 
-# 19. MIGRATION ÄLTERER PROMPTS AUF GPT-5.6
+# 19. MIGRATION ÄLTERER PROMPTS AUF DIE AKTUELLE GENERATION
 
 ## Schritt 1
 
@@ -577,6 +653,8 @@ Entfernen:
 - Legacy-Prozessvorgaben
 - überlange Toolbeschreibungen
 
+Bei GPT-6.3 Astra breite Anweisungen zu Format, Stil und Frontend-Design einzeln testweise streichen; Konventionen, Designvorgaben und Ausgabeformate behalten, auf die die Anwendung angewiesen ist.
+
 ## Schritt 6
 
 Nur bei messbarem Bedarf ergänzen:
@@ -605,10 +683,11 @@ Typische Failure Modes:
 - fehlende Pflichtinformation
 - Halluzination
 - falsches Ausgabeformat
-- zu hohe/zu niedrige Agency
+- zu hohe/zu niedrige Selbstständigkeit
 - falsche Toolwahl
 - unnötige Rückfragen
 - unzureichende Verifikation
+- Hindernis wird stillschweigend umgangen oder nicht gemeldet
 - übermäßige Antwortlänge
 - zu niedriger Aufwand
 - unnötig hoher Aufwand
@@ -621,7 +700,7 @@ Neue Regel nur dann einbauen, wenn sie einen relevanten Failure Mode reduziert.
 
 Bei Konflikten:
 
-1. aktuelle GPT-5.6/OpenAI-Guidance
+1. aktuelle OpenAI-Guidance
 2. spezifische modellbezogene Guidance
 3. Leitfäden älterer Modellgenerationen
 4. HoT / Prompt Pattern Catalog / allgemeine Promptliteratur

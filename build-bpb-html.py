@@ -27,19 +27,19 @@ ZIEL_PAGES = os.path.join(BASIS, "index.html")
 # name -> (Anzeigelabel, Kurzbeschreibung fuer die Klappkarte)
 WISSEN = [
     (
-        "Best Prompt Builder 5.6 Knowledge.md",
+        "Best Prompt Builder Knowledge.md",
         "Knowledge",
         "Die Wissensbasis. Modellfamilie, Prompt-Architektur, Aufwand, Agentik, "
         "Migration &mdash; das Nachschlagewerk, aus dem der Assistent seine Regeln zieht.",
     ),
     (
-        "Tax Box Prompting 5.6.md",
+        "Tax Box Prompting.md",
         "Tax Box",
         "Der Fachstandard f&uuml;r steuerliche Prompts: Rechtsstand, Normenhierarchie, "
         "Tatbestandsmerkmale, Fundstellendisziplin.",
     ),
     (
-        "Best Prompt Builder 5.6 Evals.md",
+        "Best Prompt Builder Evals.md",
         "Evals",
         "Die Qualit&auml;tssicherung. Testset-Minimum, Scorecard, Regressionstests &mdash; "
         "damit eine Prompt&auml;nderung nicht nach Gef&uuml;hl bewertet wird.",
@@ -101,7 +101,7 @@ def baue():
     wissen = [(n, lab, txt, lies(n)) for n, lab, txt in WISSEN]
 
     # --- Bausteine der Seite ---------------------------------------------
-    master_block = code_block("Masterprompt.md", "Anweisungen &middot; Best Prompt Builder 5.6", master)
+    master_block = code_block("Masterprompt.md", "Anweisungen &middot; Best Prompt Builder", master)
 
     wissen_blocks = []
     for name, label, beschreibung, inhalt in wissen:
@@ -151,7 +151,7 @@ VORLAGE = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Best Prompt Builder 5.6 &middot; Bauteile zum Selberbauen</title>
+<title>Best Prompt Builder &middot; Bauteile zum Selberbauen</title>
 <meta name="description" content="Bonusmaterial aus dem Online-Seminar &bdquo;ChatGPT im Rechnungswesen&ldquo;: Masterprompt und Wissensdateien fuer einen eigenen Prompt-Assistenten in ChatGPT. Eine Datei, offline, zum Weitergeben.">
 <script>(function(){try{var t=localStorage.getItem('bpb-theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <style>
@@ -331,7 +331,7 @@ footer p{color:var(--faint);font-size:.84rem}
     <a class="k-link" href="https://www.dashoefer.de/online-seminar/chatgpt-im-rechnungswesen"
        target="_blank" rel="noopener">www.dashoefer.de/online-seminar/chatgpt-im-rechnungswesen</a>
   </div>
-  <h1>Best Prompt Builder 5.6</h1>
+  <h1>Best Prompt Builder</h1>
   <p class="lead">Ein Assistent, dessen einzige Aufgabe es ist, <strong>Ihre Prompts zu bauen und zu
   verbessern</strong>. Sie beschreiben, was Sie erreichen wollen; er liefert den fertigen Prompt, sagt
   welches Modell und welcher Aufwand dazu passen und findet die Stellen, an denen ein bestehender
@@ -341,10 +341,10 @@ footer p{color:var(--faint);font-size:.84rem}
 <nav class="toc">
   <ol>
     <li><a href="#was">Was der Assistent tut</a></li>
-    <li><a href="#form">Welche Form: GPT, Projekt oder Agent</a></li>
+    <li><a href="#form">Welche Form: Projekt oder Agent</a></li>
     <li><a href="#master">Der Masterprompt</a></li>
     <li><a href="#wissen">Die drei Wissensdateien</a></li>
-    <li><a href="#einrichten">Einrichten &mdash; drei Wege</a></li>
+    <li><a href="#einrichten">Einrichten &mdash; zwei Wege</a></li>
     <li><a href="#starter">Gespr&auml;chsstarter</a></li>
     <li><a href="#proben">Drei Proben vor der Freigabe</a></li>
     <li><a href="#skill">Zugabe: Tax Box als Skill</a></li>
@@ -353,10 +353,18 @@ footer p{color:var(--faint);font-size:.84rem}
 </nav>
 
 <div class="callout"><span class="ic">&#9873;</span><p><strong>Warum Bauteile statt eines Links.</strong>
-Fertige GPTs lassen sich nicht mehr &ouml;ffentlich weitergeben. Statt eines Links bekommen Sie deshalb
-die Teile: den Masterprompt zum Einsetzen und die Wissensdateien zum Hochladen. Damit bauen Sie den
-Assistenten in Ihrem eigenen Arbeitsbereich nach &mdash; und k&ouml;nnen ihn danach an Ihr Haus anpassen,
-was ohnehin die bessere L&ouml;sung ist.</p></div>
+Fertige GPTs lassen sich nicht mehr &ouml;ffentlich weitergeben und laufen am 11.12.2026 aus. Statt eines
+Links bekommen Sie deshalb die Teile: den Masterprompt zum Einsetzen und die Wissensdateien als Quellen.
+Damit bauen Sie den Assistenten in Ihrem eigenen Arbeitsbereich nach &mdash; und k&ouml;nnen ihn danach an
+Ihr Haus anpassen, was ohnehin die bessere L&ouml;sung ist.</p></div>
+
+<div class="callout"><span class="ic">&#9873;</span><p><strong>Stand 11.12.2026.</strong> Die Fassung ist auf
+die GPT&#8209;6&#8209;Familie ausgerichtet: Sol, Terra, Astra und Luna. Im Chat ab Plus l&auml;uft GPT&#8209;6.2;
+Terra und GPT&#8209;6.3&nbsp;Astra (seit 11.12.2026, gestaffelt) gibt es nur in Work und Codex. Neu im
+Masterprompt: eine Hindernis&#8209;Regel f&uuml;r Work&#8209;, Codex&#8209; und Agentenprompts &mdash; bei einem
+Hindernis nichts ersetzen, nachfragen, am Ende offen melden. Die Dateinamen tragen keine Versionsnummer
+mehr; wer &auml;ltere Dateien hochgeladen hat, ersetzt sie durch diese. Modellnamen, Aufwandstufen und
+Zugangsvoraussetzungen &auml;ndern sich &mdash; vor dem Einsatz erneut pr&uuml;fen.</p></div>
 
 <h2 id="was">Was der Assistent tut</h2>
 <div class="grid">
@@ -364,92 +372,77 @@ was ohnehin die bessere L&ouml;sung ist.</p></div>
   Prompt &mdash; nur mit den Bausteinen, die diese Aufgabe wirklich braucht.</p></div>
   <div class="card"><h4>Prompts reparieren</h4><p>Sie geben einen Prompt hinein, der nicht liefert.
   Er benennt die Ursache, die betroffene Stelle und die kleinste Korrektur.</p></div>
-  <div class="card"><h4>Modell und Aufwand empfehlen</h4><p>Sol, Terra oder Luna &mdash; und welche
+  <div class="card"><h4>Modell und Aufwand empfehlen</h4><p>Sol, Terra, Astra oder Luna &mdash; und welche
   Aufwandstufe. Nicht automatisch das st&auml;rkste Modell.</p></div>
   <div class="card"><h4>Steuerliches sauber halten</h4><p>Bei steuerlichen Prompts schaltet er den
   Fachstandard zu: Rechtsstand, Normenhierarchie, keine erfundenen Fundstellen.</p></div>
 </div>
 
-<h2 id="form">Welche Form: Custom GPT, Projekt oder Agent</h2>
-<p>Die drei W&ouml;rter werden st&auml;ndig durcheinandergeworfen. Die Trennlinie verl&auml;uft nicht am
-Aufwand der Einrichtung, sondern daran, ob etwas <em>geholt</em> oder <em>ausgel&ouml;st</em> wird.
-F&uuml;r diesen Assistenten gilt: Er holt nichts und l&ouml;st nichts aus &mdash; er antwortet.</p>
+<h2 id="form">Welche Form: Projekt oder Agent</h2>
+<p>Einen eigenen GPT anzulegen ist keine Option mehr: Custom GPTs laufen am 11.12.2026 aus (Enterprise mit
+genehmigtem Aufschub und FedRAMP: 28.02.2027). An ihre Stelle treten Skills, Plugins und Agenten. Die
+Trennlinie verl&auml;uft nicht am Aufwand der Einrichtung, sondern daran, ob etwas <em>geholt</em> oder
+<em>ausgel&ouml;st</em> wird. F&uuml;r diesen Assistenten gilt: Er holt nichts und l&ouml;st nichts aus
+&mdash; er antwortet.</p>
 
 <table>
   <thead><tr><th style="width:20%">Form</th><th style="width:44%">Passt, wenn &hellip;</th><th>F&uuml;r den Prompt&#8209;Baumeister</th></tr></thead>
   <tbody>
-    <tr><td><strong>Custom GPT</strong></td>
-        <td>Kollegen sollen zur selben Frage dieselbe Auskunft bekommen. Feste Anweisungen,
-        Wissensdateien, Gespr&auml;chsstarter.</td>
-        <td><strong>Die passende Form.</strong> Zwanzig Minuten Einrichtung. Braucht Business, Enterprise
-        oder Edu &mdash; und dort die Berechtigung im Arbeitsbereich.</td></tr>
     <tr><td><strong>Projekt</strong></td>
         <td>Derselbe Kontext l&auml;uft bei jeder Frage mit, aber die Aufgaben wechseln.</td>
-        <td><strong>Der Ersatzweg ohne GPT&#8209;Berechtigung.</strong> Masterprompt als Projektanweisung,
-        die drei Dateien als Wissensdateien. Kommt erstaunlich nah heran &mdash; nur nicht teilbar.</td></tr>
+        <td><strong>Die passende Form.</strong> Masterprompt als Projektanweisung, die drei Dateien als
+        Quellen. Geht in jedem Zugang mit Projekten &mdash; nur nicht teilbar.</td></tr>
     <tr><td><strong>Agent</strong></td>
         <td>Ein mehrstufiger Ablauf mit Systemzugriff: holt, pr&uuml;ft, verkn&uuml;pft, erstellt &mdash;
-        &uuml;ber Connectors, Ablagen, Postfach, auf Wunsch nach Zeitplan.</td>
+        &uuml;ber Plugins, Ablagen, Postfach, auf Wunsch nach Zeitplan.</td>
         <td><strong>Funktional kein Gewinn.</strong> Der Baumeister liest keine Systeme und l&auml;uft
-        nicht nach Plan. Sinnvoll nur aus Zugangsgr&uuml;nden &mdash; siehe unten.</td></tr>
+        nicht nach Plan. Sinnvoll nur, wenn Sie ihn im Arbeitsbereich teilen wollen &mdash; siehe unten.</td></tr>
   </tbody>
 </table>
 
 <div class="callout"><span class="ic">&#8801;</span><p><strong>Die Merkform:</strong> Kontext gleich,
 Aufgaben wechseln &rarr; Projekt &nbsp;&middot;&nbsp; Aufgabe gleich, Daten wechseln &rarr; Agent
 &nbsp;&middot;&nbsp; beides einmalig &rarr; Chat. Der Prompt&#8209;Baumeister ist der Sonderfall daneben:
-gleiche Aufgabe, gleicher Kontext, <em>keine</em> Daten. Das ist die Definition eines Custom GPT.</p></div>
+gleiche Aufgabe, gleicher Kontext, <em>keine</em> Daten. Dazu reicht ein Projekt.</p></div>
 
 <h2 id="master"><span class="num">1</span>Der Masterprompt</h2>
-<p>Er kommt in den Assistenten unter <em>Anweisungen</em>. Kopieren, einsetzen, fertig &mdash; nichts
+<p>Er kommt als <em>Projektanweisung</em> in den Assistenten (beim Agenten unter <em>Anweisungen</em>). Kopieren, einsetzen, fertig &mdash; nichts
 daran muss ausgef&uuml;llt werden.</p>
 {{MASTER}}
 
 <h2 id="wissen"><span class="num">2</span>Die drei Wissensdateien</h2>
-<p>Sie werden unter <em>Wissen</em> hochgeladen &mdash; einzeln, unter ihrem Dateinamen. Der Masterprompt
+<p>Sie werden als <em>Quellen</em> des Projekts hinzugef&uuml;gt (beim Agenten als Dateien) &mdash; einzeln, unter ihrem Dateinamen. Der Masterprompt
 verweist auf sie: Er zieht seine Regeln daraus und greift nur zu, was zur jeweiligen Aufgabe passt.
 <strong>Wer sie umbenennt, entkoppelt sie.</strong> Aufklappen zum Ansehen, Knopf zum Herunterladen.</p>
 {{WISSEN}}
 
-<h2 id="einrichten"><span class="num">3</span>Einrichten &mdash; drei Wege</h2>
+<h2 id="einrichten"><span class="num">3</span>Einrichten &mdash; zwei Wege</h2>
 
-<h3>Weg A &middot; Als Custom GPT &mdash; der empfohlene</h3>
-<div class="callout warn"><span class="ic">&#9888;</span><p><strong>Vorher pr&uuml;fen, ob der Zugang es
-hergibt.</strong> Einen eigenen GPT anlegen geht nur in Business, Enterprise oder Edu &mdash; und dort nur
-mit der Berechtigung im Arbeitsbereich. Ohne die: Weg B.</p></div>
+<h3>Weg A &middot; Als Projekt &mdash; der empfohlene</h3>
 <ol class="steps">
-  <li><strong>Neuen GPT anlegen</strong> &mdash; Seitenleiste &rarr; <em>GPTs</em>, dann auf <em>Configure</em> wechseln.</li>
-  <li><strong>Name und Beschreibung.</strong> Etwas, das die Kollegin wiederfindet: &bdquo;Prompt&#8209;Baumeister&ldquo; und ein Satz dazu, wof&uuml;r er da ist.</li>
-  <li><strong>Masterprompt in <em>Anweisungen</em>.</strong> Der Block aus Abschnitt 1, unver&auml;ndert.</li>
-  <li><strong>Die drei Wissensdateien hochladen.</strong> Einzeln, Dateinamen so lassen &mdash; der Masterprompt spricht sie darunter an.</li>
-  <li><strong>F&auml;higkeiten setzen.</strong> Datenanalyse an. Websuche nur, wenn er auch Rechtsst&auml;nde nachschlagen soll &mdash; sonst mischen sich fremde Treffer in die Prompt&#8209;Arbeit.</li>
-  <li><strong>Gespr&auml;chsstarter eintragen.</strong> Vorschl&auml;ge in Abschnitt 4. Wird meist vergessen und entscheidet dar&uuml;ber, ob das Team ihn benutzt.</li>
-  <li><strong>Testen, dann im Arbeitsbereich freigeben.</strong> Die drei Proben stehen in Abschnitt 5.</li>
+  <li><strong>Neues Projekt anlegen</strong> &mdash; Seitenleiste &rarr; <em>Projekte</em>. Name: etwas, das Sie wiederfinden, zum Beispiel &bdquo;Prompt&#8209;Baumeister&ldquo;.</li>
+  <li><strong>Masterprompt als Projektanweisung.</strong> Der Block aus Abschnitt 1, unver&auml;ndert.</li>
+  <li><strong>Die drei Wissensdateien als Quellen hinzuf&uuml;gen.</strong> Einzeln, Dateinamen so lassen &mdash; der Masterprompt spricht sie darunter an.</li>
+  <li><strong>Erinnerung einstellen.</strong> <em>Nur Projekt&#8209;Erinnerung</em> w&auml;hlen, damit sich keine fremden Chats in die Prompt&#8209;Arbeit mischen.</li>
+  <li><strong>Gespr&auml;chsstarter bereithalten.</strong> Die Vorschl&auml;ge in Abschnitt 4 als Kopiervorlage ablegen und im ersten Chat des Projekts einf&uuml;gen.</li>
+  <li><strong>Testen.</strong> Die drei Proben stehen in Abschnitt 5.</li>
 </ol>
+<p>Was ein Projekt nicht kann: sich teilen. Wer den Baumeister im ganzen Haus anbieten will, nimmt Weg B.</p>
 
-<h3>Weg B &middot; Als Projekt &mdash; wenn kein GPT m&ouml;glich ist</h3>
-<ol class="steps">
-  <li><strong>Neues Projekt anlegen</strong> und benennen.</li>
-  <li><strong>Masterprompt in die Projektanweisungen.</strong> Derselbe Text, unver&auml;ndert.</li>
-  <li><strong>Die drei Dateien als Wissensdateien anh&auml;ngen.</strong> Namen unver&auml;ndert lassen.</li>
-  <li><strong>Im Projekt arbeiten.</strong> Jeder Chat darin f&auml;ngt mit den Regeln an. Was ein Projekt nicht kann: sich teilen und Gespr&auml;chsstarter anbieten.</li>
-</ol>
-
-<h3>Weg C &middot; Als Agent &mdash; nur aus Zugangsgr&uuml;nden</h3>
-<p>Ein Agent arbeitet eigenst&auml;ndig mit Tools und Connectors, l&auml;uft mehrstufig und auf Wunsch
+<h3>Weg B &middot; Als Agent &mdash; nur aus Zugangsgr&uuml;nden (Business, Enterprise, Edu)</h3>
+<p>Ein Agent arbeitet eigenst&auml;ndig mit Tools und Plugins, l&auml;uft mehrstufig und auf Wunsch
 nach Zeitplan. Der Prompt&#8209;Baumeister braucht davon nichts: Er bekommt seinen Input im Gespr&auml;ch
 und gibt Text zur&uuml;ck. In der Agentenform ist er derselbe Assistent mit l&auml;ngerem Einrichtungsweg,
 h&ouml;herem Pr&uuml;faufwand und einem eigenen Kontingent.</p>
 <div class="callout"><span class="ic">&#10003;</span><p><strong>Trotzdem sinnvoll in genau zwei
-F&auml;llen.</strong> Erstens: Im Arbeitsbereich sind Custom GPTs gesperrt, Agenten aber freigegeben
-&mdash; dann ist der Agent der einzige Weg zu einer <em>teilbaren</em> Fassung. Zweitens: Sie bauen
-ohnehin Fachagenten und wollen den steuerlichen Fachstandard einmal pflegen und &uuml;berall wirken
-lassen &mdash; dann geh&ouml;rt Tax Box als <em>Skill</em> dazu, unabh&auml;ngig vom Baumeister.
-Siehe Abschnitt 6.</p></div>
+F&auml;llen.</strong> Erstens: Sie wollen den Baumeister im Arbeitsbereich <em>teilen</em> &mdash; ein
+Projekt l&auml;sst sich nicht weitergeben, ein Agent schon. Zweitens: Sie bauen ohnehin Fachagenten und
+wollen den steuerlichen Fachstandard einmal pflegen und &uuml;berall wirken lassen &mdash; dann
+geh&ouml;rt Tax Box als <em>Skill</em> dazu, unabh&auml;ngig vom Baumeister. Siehe Abschnitt 6.</p></div>
 <ol class="steps">
-  <li><strong>Agent anlegen</strong> und den Masterprompt als Instructions einsetzen.</li>
-  <li><strong>Die drei Dateien als Wissen hinterlegen</strong> &mdash; Namen unver&auml;ndert.</li>
-  <li><strong>Connectors leer lassen.</strong> Der Assistent braucht keine Systemzugriffe; jeder zus&auml;tzliche Zugriff vergr&ouml;&szlig;ert nur die Pr&uuml;flast.</li>
+  <li><strong>Agent anlegen</strong> und den Masterprompt in die Anweisungen einsetzen.</li>
+  <li><strong>Die drei Dateien als Dateien hinzuf&uuml;gen</strong> &mdash; Namen unver&auml;ndert.</li>
+  <li><strong>Plugins leer lassen.</strong> Der Assistent braucht keine Systemzugriffe; jeder zus&auml;tzliche Zugriff vergr&ouml;&szlig;ert nur die Pr&uuml;flast.</li>
   <li><strong>Keine geplante Aufgabe.</strong> Es gibt nichts, was von selbst laufen m&uuml;sste.</li>
   <li><strong>Dieselben drei Proben</strong> aus Abschnitt 5 fahren, dann freigeben.</li>
 </ol>
@@ -487,7 +480,7 @@ Regel &auml;ndert sich einmal und wirkt &uuml;berall. Genau daf&uuml;r taugt Tax
 Fachstandard ist nicht Eigentum des Prompt&#8209;Baumeisters, sondern geh&ouml;rt in jeden Agenten, der
 steuerlich arbeitet.</p>
 <p>Der Knopf packt die Datei aus Abschnitt 2 mit dem folgenden Kopf als <code>SKILL.md</code> in ein ZIP
-&mdash; lose <code>.md</code>&#8209;Dateien werden beim Anlegen eines Agenten nicht angenommen.</p>
+&mdash; lose <code>.md</code>&#8209;Dateien werden beim Anlegen eines Skills nicht angenommen.</p>
 <div class="code-container" data-name="Skill-Kopf">
   <div class="code-actions"><button class="btn-mini" data-act="copy" type="button">Kopieren</button></div>
   <div class="code-label">Frontmatter &middot; wird der Tax&#8209;Box&#8209;Datei vorangestellt</div>
@@ -495,8 +488,8 @@ steuerlich arbeitet.</p>
 </div>
 <div class="btn-row"><button class="btn ghost" id="skillzip" type="button">&darr; tax-box.zip (SKILL.md)</button></div>
 <div class="callout"><span class="ic">&#9679;</span><p><strong>Ehrlich dazu:</strong> Die Datei ist mit
-rund 500 Zeilen gro&szlig; f&uuml;r einen Skill. Wer nur den Baumeister baut, l&auml;dt sie als
-Wissensdatei hoch und ignoriert diesen Abschnitt. Wer mehrere steuerliche Agenten betreibt, spart sich
+rund 500 Zeilen gro&szlig; f&uuml;r einen Skill. Wer nur den Baumeister baut, f&uuml;gt sie als
+Quelle hinzu und ignoriert diesen Abschnitt. Wer mehrere steuerliche Agenten betreibt, spart sich
 damit das Pflegen derselben Regeln an vier Stellen.</p></div>
 
 <h2 id="paket"><span class="num">7</span>Alles herunterladen</h2>
@@ -533,7 +526,7 @@ belastbares Ergebnis sind vier verschiedene Dinge.</p></div>
 </div>
 
 <footer>
-  <p><strong>Best Prompt Builder 5.6</strong> &middot; Bonusmaterial aus dem Online&#8209;Seminar
+  <p><strong>Best Prompt Builder</strong> &middot; Stand 11.12.2026 &middot; Bonusmaterial aus dem Online&#8209;Seminar
   <a href="https://www.dashoefer.de/online-seminar/chatgpt-im-rechnungswesen" target="_blank"
   rel="noopener">ChatGPT im Rechnungswesen</a>. Diese Seite ist eine
   einzelne Datei ohne externe Ressourcen &mdash; sie l&auml;dt nichts nach, sendet nichts und
@@ -643,7 +636,7 @@ document.getElementById('allzip').addEventListener('click', function(){
 });
 
 document.getElementById('skillzip').addEventListener('click', function(){
-  var box = document.querySelector('.code-container[data-file="Tax Box Prompting 5.6.md"]');
+  var box = document.querySelector('.code-container[data-file="Tax Box Prompting.md"]');
   if (!box) return;
   var kopf = `{{SKILLKOPF_JS}}`;
   saveBlob('tax-box.zip', makeZip([{ name: 'SKILL.md', content: kopf + '\n\n' + blockText(box) }]));
